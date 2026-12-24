@@ -1,3 +1,5 @@
+![Football AI Analyst](docs/banner.jpg)
+
 # Football AI Match Analyst + Performance Dashboard
 
 **Live:** https://football-ai-analyst-v1.streamlit.app
