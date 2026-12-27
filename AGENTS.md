@@ -71,8 +71,9 @@ Streamlit does not reload edited helper modules (`ui.py`, `agents.py`…): resta
 
 - **Fact checker:** any number the template/LLM computes itself (e.g. a probability gap) fails validation. Only print
   numbers that exist in the context JSON.
-- **Gemini:** `gemini-flash-latest` often returns 503 under load; `agents.py` retries then falls back to
-  `gemini-flash-lite-latest`. `gemini-2.5-flash` is no longer available to new users.
+- **Gemini:** `gemini-3.5-flash-lite` writes the report; `gemini-flash-latest` is the fallback when it is overloaded,
+  slow or retired. Google removes model names (`gemini-flash-lite-latest` started returning 404), so if the page says
+  "AI writer failed: ClientError 404", check the model list at ai.google.dev/gemini-api/docs/models.
 - **Arabic rendering:** `ui.report_html(..., rtl=True)` wraps English names/scores in isolated LTR spans; keep it.
 - **Report cache:** `analyse()` in `Match_Analyst.py` is cached 24h; `use_ai` is part of the key. Daily AI cap = 30.
 - **Windows + heredocs:** writing Python that contains `\n` or `\1` through a bash heredoc corrupted files several

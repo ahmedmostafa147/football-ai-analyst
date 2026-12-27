@@ -153,7 +153,7 @@ if hh["meetings"]:
     st.write("")
 
 v = result["validation"]
-mode = result["mode"].split(":")  # e.g. llm:gemini:gemini-flash-lite-latest
+mode = result["mode"].split(":")  # e.g. llm:gemini:gemini-3.5-flash-lite
 writer = {"llm:gemini": "Gemini", "llm:claude": "Claude"}.get(":".join(mode[:2]), "the offline template")
 if len(mode) == 3 and mode[0] == "llm":
     writer += f" ({mode[2]})"
