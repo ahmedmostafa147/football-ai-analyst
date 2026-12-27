@@ -1,6 +1,6 @@
 # Football AI Analyst — instructions for any AI agent
 
-Read this file first, then `HANDOFF.md` (current status and next steps). `CLAUDE.md` points here.
+Read this file first. `CLAUDE.md` points here.
 
 ## What this project is
 
