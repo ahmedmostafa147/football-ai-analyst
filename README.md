@@ -4,6 +4,8 @@
 
 **Live:** https://football-ai-analyst-v1.streamlit.app
 
+> The free host puts the app to sleep when idle. If you see a wake-up button, click it and give it about 30 seconds.
+
 ![Picking a fixture, then the prediction, the team comparison and the fact-checked Arabic report](docs/demo.gif)
 
 Pre-match analysis system: real match data → SQL → retrieval (SQL + RAG) → prediction model → LLM analyst → fact-checking agent → bilingual (English / Arabic) report, with a measurable evaluation.
