@@ -40,6 +40,16 @@ def _provider():
     return None
 
 
+def _error_code(e: Exception) -> str:
+    """Short public reason, e.g. 'ClientError 400 API_KEY_INVALID': codes only, never the message text."""
+    details = getattr(e, "details", None)
+    error = details.get("error", details) if isinstance(details, dict) else {}
+    items = error.get("details") if isinstance(error, dict) else None
+    reason = next((d["reason"] for d in items or [] if isinstance(d, dict) and d.get("reason")), None)
+    return " ".join(str(x) for x in (e.__class__.__name__, getattr(e, "code", None),
+                                     reason or getattr(e, "status", None)) if x)
+
+
 class AnalysisAgent:
     def __init__(self):
         self.provider = _provider()
@@ -91,7 +101,8 @@ class AnalysisAgent:
         try:
             return self._ask(prompt)
         except Exception as e:  # bad key, quota, network: keep the site working with the template writer
-            self.error = e.__class__.__name__
+            self.error = _error_code(e)
+            print(f"AI writer failed: {self.error}", flush=True)  # shows in the Streamlit Cloud log
             return template_report(ctx)
 
 
