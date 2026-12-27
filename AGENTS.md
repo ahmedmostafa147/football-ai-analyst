@@ -74,6 +74,8 @@ Streamlit does not reload edited helper modules (`ui.py`, `agents.py`…): resta
 - **Gemini:** `gemini-3.5-flash-lite` writes the report; `gemini-flash-latest` is the fallback when it is overloaded,
   slow or retired. Google removes model names (`gemini-flash-lite-latest` started returning 404), so if the page says
   "AI writer failed: ClientError 404", check the model list at ai.google.dev/gemini-api/docs/models.
+- **Streamlit Cloud keeps old helper modules:** a push that only changes `agents.py` (or another imported file) was not
+  picked up; a `requirements.txt` change or "Reboot app" restarts the process.
 - **Arabic rendering:** `ui.report_html(..., rtl=True)` wraps English names/scores in isolated LTR spans; keep it.
 - **Report cache:** `analyse()` in `Match_Analyst.py` is cached 24h; `use_ai` is part of the key. Daily AI cap = 30.
 - **Windows + heredocs:** writing Python that contains `\n` or `\1` through a bash heredoc corrupted files several
