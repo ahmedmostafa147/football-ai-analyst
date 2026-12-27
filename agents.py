@@ -58,7 +58,7 @@ class AnalysisAgent:
             from google import genai
             from google.genai import types
             from google.genai import errors
-            import httpx
+            import httpx2  # the HTTP library google-genai 3.x uses
             # 25 s per request: an overloaded model once kept a visitor waiting 158 s
             client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                                   http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS))
@@ -73,7 +73,7 @@ class AnalysisAgent:
                         resp = client.models.generate_content(model=model, contents=prompt, config=config)
                         self.model_used = model
                         return resp.text or ""
-                    except (errors.ServerError, httpx.TimeoutException):
+                    except (errors.ServerError, httpx2.TimeoutException):
                         if attempt + 1 < tries:
                             time.sleep(2)
             raise RuntimeError("Gemini overloaded")

@@ -4,6 +4,6 @@ sqlalchemy
 scikit-learn
 streamlit
 plotly
-google-genai
+google-genai>=3.12,<4
 anthropic
 kagglehub
