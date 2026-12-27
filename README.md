@@ -4,9 +4,11 @@
 
 **Live:** https://football-ai-analyst-v1.streamlit.app
 
+![Picking a fixture, then the prediction, the team comparison and the fact-checked Arabic report](docs/demo.gif)
+
 Pre-match analysis system: real match data → SQL → retrieval (SQL + RAG) → prediction model → LLM analyst → fact-checking agent → bilingual (English / Arabic) report, with a measurable evaluation.
 
-**Leagues:** English Premier League (8,070 matches, 2005 → today) and Egyptian Premier League (4,724 matches, 2009 → today). Data refreshes every morning by a GitHub Action (Kooora for the current Egyptian season, football-data.co.uk for EPL results, openfootball for the EPL schedule).
+**Leagues:** English Premier League (8,140 matches, 2005 → today) and Egyptian Premier League (4,764 matches, 2009 → today). Data refreshes every morning by a GitHub Action (Kooora for the current Egyptian season, football-data.co.uk for EPL results, openfootball for the EPL schedule).
 
 **Performance dashboard:** current-season team analysis, league overview (attack vs defence) and strengths & weaknesses for every team in both leagues.
 
