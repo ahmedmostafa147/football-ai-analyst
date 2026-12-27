@@ -117,3 +117,7 @@ Fact checker: clean report passes; injected fake stat, fake score, fake probabil
 - Egyptian data has results only (no shots/xG); without `fetch_egypt.py` the pipeline falls back to the Kaggle 2010–2018 dataset.
 - Team-level data only — current-season player stats need an API (e.g. API-Football) and are the next step.
 - TF-IDF retrieval → swap for embeddings + pgvector.
+
+## License
+
+The code is under the [MIT](LICENSE) license. The match data (`football.db`, `data/`) comes from the sources named above and stays under their own terms.
